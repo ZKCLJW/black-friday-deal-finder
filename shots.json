@@ -1,0 +1,6 @@
+[
+  { "file": "1-board.jpg", "path": "#/", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "2-filtered.jpg", "path": "#/ (store: Best Buy, discount: 40% or more)", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "3-detail.jpg", "path": "#/deal/hp-omnibook-5-bestbuy", "viewport": { "width": 1280, "height": 800 } },
+  { "file": "4-phone.jpg", "path": "#/", "viewport": { "width": 390, "height": 844 } }
+]
