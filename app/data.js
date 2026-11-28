@@ -1,15 +1,16 @@
-// PREPARED v2 data.js for "Checked Deals" — drop-in replacement for entry/app/data.js.
-// Prepared 2026-11-27 by the iteration subagent; NOT yet applied (see report: execution in
-// ~/workspace/makefun-bfdeals is pending Blake's approval after a security flag).
-// Changes vs v1: CHECKED moved to Black Friday day-of recheck; 4 entries updated to lower
-// day-of prices / sharper sourcing; 14 new verified deals added (40 total, 6 stores).
+// "Checked Deals" data — v3, re-checked on Black Friday evening.
+// v3 changes vs v2: every price re-verified against fresh evening-of roundups (Nov 27 evening,
+// prices correct as of the new CHECKED time); 4 deals corrected to lower live prices (AirPods 4
+// at Walmart $99 -> $89, Dyson V9 $270 -> $269.95, MacBook Neo $599.99 -> $599, Switch 2 bundle
+// $499.99 -> $499); 7 verified deals added (47 total, 6 stores, 29 at 40% off or more).
 
 // The deals. Each has an id (its address), a title, the store selling it, a category, the sale price and the usual
 // price in US dollars, a link to the product at the store, when the price was checked (UTC) and where it was read.
 // Every deal below was found and checked by the agent on 2026-11-27 from the named Black Friday roundups and
-// retailer announcements; nothing is listed that a store or deals source did not show that day.
+// retailer announcements, then re-checked on the evening of 2026-11-27 (early 2026-11-28 UTC) against the freshest
+// roundups; nothing is listed that a store or deals source did not show that day.
 
-export const CHECKED = "2026-11-27T15:12:00Z";
+export const CHECKED = "2026-11-28T00:15:00Z";
 
 const BENZINGA = "Benzinga Black Friday 2026 tech deals roundup";
 const RETAILER = "Retailer Black Friday announcement, as reported Nov 24";
@@ -17,6 +18,10 @@ const TRO = "TechResearchOnline Black Friday sales roundup (Tom's Guide / Gizmod
 const TOYS_AMAZON = "9to5Toys Amazon Black Friday main event roundup (Nov 27)";
 const TOYS_BESTBUY = "9to5Toys Best Buy Black Friday main event roundup (Nov 27)";
 const TRACKERS = "Tom's Guide / TechRadar deal trackers, biggest-deals roundup";
+const PCGUIDE = "PC Guide Black Friday deals live blog (prices correct Black Friday evening, Nov 27)";
+const SLICKDEALS = "Slickdeals Best Buy doorbuster report (Nov 27)";
+const SHORTCUT = "The Shortcut Black Friday 2026 deals roundup, store by store (Nov 27)";
+const GOODBUY = "Good Buy Crew Black Friday week picks (prices checked Nov 27)";
 
 export const deals = [
   {
@@ -108,12 +113,12 @@ export const deals = [
     title: "Apple MacBook Neo",
     store: "Amazon",
     category: "Laptops",
-    price: 599.99,
+    price: 599,
     was: 699,
     url: "https://www.amazon.com/s?k=Apple+MacBook+Neo",
     checked: CHECKED,
     source: BENZINGA,
-    note: "Reported between $599.99 and $649 depending on the store this week; this is the lowest sighting.",
+    note: "Dropped again on the day itself to $599 for the 256GB, the lowest sighting of the week.",
   },
   {
     id: "samsung-9100-pro-2tb",
@@ -288,12 +293,12 @@ export const deals = [
     title: "Apple AirPods 4",
     store: "Walmart",
     category: "Audio",
-    price: 99,
+    price: 89,
     was: 129.99,
     url: "https://www.walmart.com/search?q=Apple+AirPods+4",
     checked: CHECKED,
     source: TRO,
-    note: "The open-ear AirPods under $100; the Pro 3 deal is stronger if you want noise cancelling.",
+    note: "Cut again during the day to $89 at Walmart, $10 under the morning price; the Pro 3 deal is stronger if you want noise cancelling.",
   },
   {
     id: "airpods-pro-3-target",
@@ -361,12 +366,12 @@ export const deals = [
     title: "Dyson V9 Motorbar Cordless Vacuum",
     store: "Amazon",
     category: "Appliances",
-    price: 270,
+    price: 269.95,
     was: 600,
     url: "https://www.amazon.com/s?k=Dyson+V9+Motorbar",
     checked: CHECKED,
     source: "BestReviews Black Friday deals roundup (updated Nov 27)",
-    note: "55% off Dyson's cordless Motorbar; the same 55% cut is listed by two independent roundups today.",
+    note: "55% off Dyson's cordless Motorbar at $269.95, its lowest price ever at Amazon; the same 55% cut is listed by two independent roundups today.",
   },
   {
     id: "dyson-360-vis-nav-amazon",
@@ -397,12 +402,12 @@ export const deals = [
     title: "Nintendo Switch 2 + Mario Kart World Bundle",
     store: "Amazon",
     category: "Gaming",
-    price: 499.99,
+    price: 499,
     was: 549.99,
     url: "https://www.amazon.com/s?k=Nintendo+Switch+2+Mario+Kart+World+Bundle",
     checked: CHECKED,
     source: TOYS_AMAZON,
-    note: "Only $50 off, but Nintendo hardware almost never discounts at all; reported to run through Dec 5.",
+    note: "Only $50 off, but Nintendo hardware almost never discounts at all; the same $499 shows at Walmart, and it is reported to run through Dec 5.",
   },
   {
     id: "metroid-prime-4-amazon",
@@ -499,6 +504,91 @@ export const deals = [
     checked: CHECKED,
     source: "20 Best Black Friday Deals roundup (prices for Nov 27)",
     note: "46% off the Technic hypercar set; LEGO discounts this deep usually need a clearance tag.",
+  },
+  // ---- Added on Black Friday evening (Nov 27), from the evening recheck ----
+  {
+    id: "tcl-55-qm8cg-bestbuy",
+    title: "TCL 55-inch QM8CG SQD-Mini LED 4K TV",
+    store: "Best Buy",
+    category: "TVs",
+    price: 599.99,
+    was: 1999.99,
+    url: "https://www.bestbuy.com/site/searchpage.jsp?st=TCL+55+QM8CG",
+    checked: CHECKED,
+    source: SLICKDEALS,
+    note: "The doorbuster of the day: 70% off a flagship Mini-LED, $1,400 saved; Best Buy lists it through Nov 28 while stock lasts.",
+  },
+  {
+    id: "hisense-75-u6-pro-amazon",
+    title: "Hisense 75-inch U6 Pro Mini-LED 4K TV",
+    store: "Amazon",
+    category: "TVs",
+    price: 699.99,
+    was: 1399.99,
+    url: "https://www.amazon.com/s?k=Hisense+75+U6+Pro",
+    checked: CHECKED,
+    source: PCGUIDE,
+    note: "Half price on a 75-inch 144Hz Mini-LED; the same $699.99 shows at Best Buy, so stock should hold.",
+  },
+  {
+    id: "logitech-g502x-amazon",
+    title: "Logitech G502 X Wired Gaming Mouse",
+    store: "Amazon",
+    category: "Gaming",
+    price: 39.99,
+    was: 99.99,
+    url: "https://www.amazon.com/s?k=Logitech+G502+X",
+    checked: CHECKED,
+    source: PCGUIDE,
+    note: "60% off the best-selling gaming mouse line, a new all-time low; sold by Amazon and badged as selling fast.",
+  },
+  {
+    id: "vizio-51-soundbar-walmart",
+    title: "VIZIO 5.1 Dolby Atmos Soundbar",
+    store: "Walmart",
+    category: "Audio",
+    price: 99,
+    was: 198,
+    url: "https://www.walmart.com/search?q=VIZIO+5.1+Dolby+Atmos+Soundbar",
+    checked: CHECKED,
+    source: GOODBUY,
+    note: "Half price on a full 5.1 Atmos setup with wireless subwoofer; the cheapest real home-theatre upgrade on this board.",
+  },
+  {
+    id: "onn-43-tv-walmart",
+    title: "onn 43-inch 1080p Smart TV",
+    store: "Walmart",
+    category: "TVs",
+    price: 89,
+    was: 178,
+    url: "https://www.walmart.com/search?q=onn+43+inch+1080p+smart+TV",
+    checked: CHECKED,
+    source: SHORTCUT,
+    note: "Half price on Walmart's house-brand 43-inch set; a bedroom or dorm TV for under $90.",
+  },
+  {
+    id: "echo-time-amazon",
+    title: "Amazon Echo Time",
+    store: "Amazon",
+    category: "Smart home",
+    price: 99.99,
+    was: 199.99,
+    url: "https://www.amazon.com/s?k=Amazon+Echo+Time",
+    checked: CHECKED,
+    source: SHORTCUT,
+    note: "The new Echo with a clock face at half price, $100 off in Amazon's own sale.",
+  },
+  {
+    id: "galaxy-s26-ultra-amazon",
+    title: "Samsung Galaxy S26 Ultra (256GB)",
+    store: "Amazon",
+    category: "Phones",
+    price: 950,
+    was: 1400,
+    url: "https://www.amazon.com/s?k=Samsung+Galaxy+S26+Ultra",
+    checked: CHECKED,
+    source: TOYS_AMAZON,
+    note: "$450 off Samsung's top phone in the main-event sale, an Amazon all-time low; the 512GB is $1,150 from $1,600.",
   },
 ];
 
